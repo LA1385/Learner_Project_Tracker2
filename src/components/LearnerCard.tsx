@@ -1,19 +1,25 @@
 import StatusBadge from "@/components/StatusBadge";
 import type { Learner } from "@/lib/learner";
+import {
+  calculateSubmissionRate,
+  formatRate,
+  isAtRisk,
+} from "@/lib/submission";
 
 type LearnerCardProps = {
   learner: Learner;
 };
 
 export default function LearnerCard({ learner }: LearnerCardProps) {
-  const status =
-    learner.submissionRate !== null && learner.submissionRate >= 70
-      ? "on-track"
-      : "at-risk";
+  const submissionRate = calculateSubmissionRate(learner.days);
+  const atRisk = isAtRisk(submissionRate);
+  // Newly registered learners have contact details but no day record yet.
   const rate =
-    learner.submissionRate === null
+    submissionRate === null &&
+    learner.phone !== undefined 
       ? "0%"
-      : `${learner.submissionRate.toFixed(1)}%`;
+      : formatRate(submissionRate);
+  const status = atRisk ? "at-risk" : "on-track";
 
   return (
     <article className="flex items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white p-4">
