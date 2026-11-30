@@ -28,21 +28,21 @@ export default function Dashboard({
     <section aria-labelledby="dashboard-heading">
       <h2
         id="dashboard-heading"
-        className="mb-4 text-xl font-semibold text-slate-900"
+        className="mb-4 text-xl font-semibold text-foreground"
       >
         Dashboard
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
-        <article className="rounded-lg border border-slate-200 bg-white p-4">
-          <h3 className="text-sm text-slate-600">Learners</h3>
+        <article className="rounded-lg border border-border bg-surface p-4">
+          <h3 className="text-sm text-muted">Learners</h3>
           <p className="mt-1 text-2xl font-semibold">{learnerCount}</p>
         </article>
-        <article className="rounded-lg border border-slate-200 bg-white p-4">
-          <h3 className="text-sm text-slate-600">At risk</h3>
+        <article className="rounded-lg border border-border bg-surface p-4">
+          <h3 className="text-sm text-muted">At risk</h3>
           <p className="mt-1 text-2xl font-semibold">{atRiskCount}</p>
         </article>
-        <article className="rounded-lg border border-slate-200 bg-white p-4">
-          <h3 className="text-sm text-slate-600">Submissions</h3>
+        <article className="rounded-lg border border-border bg-surface p-4">
+          <h3 className="text-sm text-muted">Submissions</h3>
           <p className="mt-1 font-medium">
             Submitted on Day {selectedDay}: {submittedCount} of{" "}
             {learnersWithSelectedDay.length}

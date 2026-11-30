@@ -1,9 +1,28 @@
-import TrackerBoard from "@/components/TrackerBoard";
+"use client";
+
+import Dashboard from "@/components/Dashboard";
+import LearnerDirectory from "@/components/LearnerDirectory";
+import Submissions from "@/components/Submissions";
+import { useLearnerState } from "./LearnerProvider";
 
 export default function Home() {
+  const {
+    learners,
+    selectedDay,
+    setSelectedDay,
+    toggleSubmitted,
+  } = useLearnerState();
+
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 py-8">
-      <TrackerBoard />
-    </section>
+    <div className="space-y-8">
+      <Dashboard learners={learners} selectedDay={selectedDay} />
+      <LearnerDirectory learners={learners} />
+      <Submissions
+        learners={learners}
+        selectedDay={selectedDay}
+        onSelectedDayChange={setSelectedDay}
+        toggleSubmitted={toggleSubmitted}
+      />
+    </div>
   );
 }
