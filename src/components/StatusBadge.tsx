@@ -9,8 +9,8 @@ export default function StatusBadge({ status }: StatusBadgeProps) {
     <span
       className={`rounded px-2 py-1 text-xs ${
         status === "on-track"
-          ? "bg-green-50 text-green-700"
-          : "bg-amber-50 text-amber-700"
+          ? "bg-green-950/60 text-success"
+          : "bg-field text-gold"
       }`}
     >
       {status === "on-track" ? "On track" : "At risk"}

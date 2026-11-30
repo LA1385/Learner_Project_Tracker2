@@ -1,17 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useLearnerState } from "@/app/LearnerProvider";
 import type { Learner } from "@/lib/learner";
 
-type RegistrationFormProps = {
-  learners: Learner[];
-  addLearner: (newLearner: Learner) => void;
-};
-
-export default function RegistrationForm({
-  learners,
-  addLearner,
-}: RegistrationFormProps) {
+export default function RegistrationForm() {
+  const { learners, addLearner } = useLearnerState();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState({
@@ -66,19 +60,19 @@ export default function RegistrationForm({
     <section aria-labelledby="registration-heading">
       <h2
         id="registration-heading"
-        className="mb-4 text-xl font-semibold text-slate-900"
+        className="mb-4 text-xl font-semibold text-foreground"
       >
         Registration
       </h2>
       <form
         noValidate
         onSubmit={handleSubmit}
-        className="max-w-xl space-y-4 rounded-lg border border-slate-200 bg-white p-4"
+        className="max-w-xl space-y-4 rounded-lg border border-border bg-surface p-4"
       >
         <div>
           <label
             htmlFor="learner-name"
-            className="mb-1 block text-sm font-medium text-slate-700"
+            className="mb-1 block text-sm font-medium text-foreground"
           >
             Name
           </label>
@@ -89,10 +83,10 @@ export default function RegistrationForm({
             onChange={(event) => setName(event.target.value)}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "learner-name-error" : undefined}
-            className="w-full rounded-md border border-slate-300 px-3 py-2"
+            className="w-full rounded-md border border-border bg-field px-3 py-2 text-foreground"
           />
           {errors.name ? (
-            <p id="learner-name-error" className="mt-1 text-sm text-red-700">
+            <p id="learner-name-error" className="mt-1 text-sm text-danger">
               {errors.name}
             </p>
           ) : null}
@@ -100,7 +94,7 @@ export default function RegistrationForm({
         <div>
           <label
             htmlFor="learner-phone"
-            className="mb-1 block text-sm font-medium text-slate-700"
+            className="mb-1 block text-sm font-medium text-foreground"
           >
             Phone
           </label>
@@ -112,10 +106,10 @@ export default function RegistrationForm({
             onChange={(event) => setPhone(event.target.value)}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "learner-phone-error" : undefined}
-            className="w-full rounded-md border border-slate-300 px-3 py-2"
+            className="w-full rounded-md border border-border bg-field px-3 py-2 text-foreground"
           />
           {errors.phone ? (
-            <p id="learner-phone-error" className="mt-1 text-sm text-red-700">
+            <p id="learner-phone-error" className="mt-1 text-sm text-danger">
               {errors.phone}
             </p>
           ) : null}
@@ -123,12 +117,12 @@ export default function RegistrationForm({
         
         <button
           type="submit"
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-foreground hover:brightness-110"
         >
           Register learner
         </button>
         {successMessage ? (
-          <p role="status" className="text-sm text-emerald-700">
+          <p role="status" className="text-sm text-success">
             {successMessage}
           </p>
         ) : null}

@@ -36,7 +36,7 @@ export default function LearnerDirectory({
     <section aria-labelledby="directory-heading">
       <h2
         id="directory-heading"
-        className="mb-4 text-xl font-semibold text-slate-900"
+        className="mb-4 text-xl font-semibold text-foreground"
       >
         Learner directory
       </h2>
@@ -45,7 +45,11 @@ export default function LearnerDirectory({
           type="button"
           onClick={() => setSelectedFilter("all")}
           aria-pressed={selectedFilter === "all"}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100"
+          className={`rounded-md border border-border px-3 py-2 text-sm ${
+            selectedFilter === "all"
+              ? "bg-accent font-medium text-foreground"
+              : "bg-field text-muted hover:text-foreground"
+          }`}
         >
           All
         </button>
@@ -53,7 +57,11 @@ export default function LearnerDirectory({
           type="button"
           onClick={() => setSelectedFilter("on-track")}
           aria-pressed={selectedFilter === "on-track"}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100"
+          className={`rounded-md border border-border px-3 py-2 text-sm ${
+            selectedFilter === "on-track"
+              ? "bg-accent font-medium text-foreground"
+              : "bg-field text-muted hover:text-foreground"
+          }`}
         >
           On track
         </button>
@@ -61,7 +69,11 @@ export default function LearnerDirectory({
           type="button"
           onClick={() => setSelectedFilter("at-risk")}
           aria-pressed={selectedFilter === "at-risk"}
-          className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100"
+          className={`rounded-md border border-border px-3 py-2 text-sm ${
+            selectedFilter === "at-risk"
+              ? "bg-accent font-medium text-foreground"
+              : "bg-field text-muted hover:text-foreground"
+          }`}
         >
           At risk
         </button>
