@@ -15,6 +15,11 @@ type LearnerContextValue = {
   setSelectedDay: (dayNumber: number) => void;
   toggleSubmitted: (learnerId: number, dayNumber: number) => void;
   addLearner: (newLearner: Learner) => void;
+  saveFeedback: (
+    learnerId: number,
+    dayNumber: number,
+    feedback: string,
+  ) => void;
 };
 
 const LearnerContext = createContext<LearnerContextValue | null>(null);
@@ -53,12 +58,36 @@ export default function LearnerProvider({
     setLearners((currentLearners) => [...currentLearners, newLearner]);
   }
 
+  function saveFeedback(
+    learnerId: number,
+    dayNumber: number,
+    feedback: string,
+  ) {
+    const dayIndex = dayNumber - 1;
+
+    // New learner and day objects let React detect the saved feedback.
+    setLearners((currentLearners) =>
+      currentLearners.map((learner) => {
+        if (learner.id !== learnerId || !learner.days[dayIndex]) {
+          return learner;
+        }
+
+        const newDays = learner.days.map((day, index) =>
+          index === dayIndex ? { ...day, reviewed: true, feedback } : day,
+        );
+
+        return { ...learner, days: newDays };
+      }),
+    );
+  }
+
   const contextValue: LearnerContextValue = {
     learners,
     selectedDay,
     setSelectedDay,
     toggleSubmitted,
     addLearner,
+    saveFeedback,
   };
 
   return (

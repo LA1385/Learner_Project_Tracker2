@@ -1,6 +1,7 @@
 export type Day = {
-    submitted: boolean;
-    reviewed: boolean;
+  submitted: boolean;
+  reviewed: boolean;
+  feedback?: string;
 };
 
 export type Learner = {
