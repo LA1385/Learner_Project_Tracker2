@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Learner Project Tracker",
-  description: "Track learner project submissions and weekly progress.",
+  description: "Track learner project submissions and give feedback",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
