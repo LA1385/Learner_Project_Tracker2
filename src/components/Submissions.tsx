@@ -49,13 +49,7 @@ export default function Submissions({
           const day = learner.days[selectedDay - 1];
           const submissionRate = calculateSubmissionRate(learner.days);
           const atRisk = isAtRisk(submissionRate);
-          // Newly registered learners have contact details but no day record yet.
-          const rate =
-            submissionRate === null &&
-            learner.phone !== undefined &&
-            learner.cohort !== undefined
-              ? "0%"
-              : formatRate(submissionRate);
+          const rate = formatRate(submissionRate);
 
           return (
             <li
