@@ -1,28 +1,21 @@
 import StatusBadge from "@/components/StatusBadge";
-import type { Learner } from "@/lib/learner";
-import {
-  calculateSubmissionRate,
-  formatRate,
-  isAtRisk,
-} from "@/lib/submission";
+import { formatRate, isAtRisk } from "@/lib/submission";
 
-type LearnerCardProps = {
-  learner: Learner;
+export type LearnerSummary = {
+  id: string;
+  name: string;
+  rate: number | null;
 };
 
-export default function LearnerCard({ learner }: LearnerCardProps) {
-  const submissionRate = calculateSubmissionRate(learner.days);
-  const atRisk = isAtRisk(submissionRate);
-  const rate = formatRate(submissionRate);
-  const status = atRisk ? "at-risk" : "on-track";
-
+export default function LearnerCard({ learner }: { learner: LearnerSummary }) {
   return (
-    <article className="flex items-center justify-between gap-4 rounded-lg border border-border bg-surface p-4">
+    <article className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-4">
       <div>
-        <h2 className="font-medium text-foreground">{learner.name}</h2>
-        <p className="mt-1 text-sm text-muted">Submission rate: {rate}</p>
+        <h3 className="font-medium">{learner.name}</h3>
+        <p className="mt-1 text-sm text-muted">Submission rate: {formatRate(learner.rate)}</p>
+        {learner.rate === null && <p className="text-xs text-muted">No assignments due yet</p>}
       </div>
-      <StatusBadge status={status} />
+      {learner.rate !== null && <StatusBadge status={isAtRisk(learner.rate) ? "At risk" : "On track"} />}
     </article>
   );
 }

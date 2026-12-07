@@ -1,52 +1,29 @@
-import type { Learner } from "@/lib/learner";
-import {
-  calculateSubmissionRate,
-  isAtRisk,
-} from "@/lib/submission";
+import { isAtRisk } from "@/lib/submission";
 
 type DashboardProps = {
-  learners: Learner[];
+  learners: { rate: number | null }[];
   selectedDay: number;
+  submittedCount: number;
 };
 
-export default function Dashboard({
-  learners,
-  selectedDay,
-}: DashboardProps) {
-  const learnerCount = learners.length;
-  const atRiskCount = learners.filter((learner) =>
-    isAtRisk(calculateSubmissionRate(learner.days)),
-  ).length;
-  const learnersWithSelectedDay = learners.filter(
-    (learner) => learner.days.length >= selectedDay,
-  );
-  const submittedCount = learnersWithSelectedDay.filter(
-    (learner) => learner.days[selectedDay - 1].submitted,
-  ).length;
+export default function Dashboard({ learners, selectedDay, submittedCount }: DashboardProps) {
+  const atRiskCount = learners.filter(({ rate }) => isAtRisk(rate)).length;
 
   return (
     <section aria-labelledby="dashboard-heading">
-      <h2
-        id="dashboard-heading"
-        className="mb-4 text-xl font-semibold text-foreground"
-      >
-        Dashboard
-      </h2>
+      <h1 id="dashboard-heading" className="mb-4 text-2xl font-semibold">Dashboard</h1>
       <div className="grid gap-3 sm:grid-cols-3">
         <article className="rounded-lg border border-border bg-surface p-4">
-          <h3 className="text-sm text-muted">Learners</h3>
-          <p className="mt-1 text-2xl font-semibold">{learnerCount}</p>
+          <h2 className="text-sm text-muted">Learners</h2>
+          <p className="mt-1 text-2xl font-semibold">{learners.length}</p>
         </article>
         <article className="rounded-lg border border-border bg-surface p-4">
-          <h3 className="text-sm text-muted">At risk</h3>
+          <h2 className="text-sm text-muted">At risk</h2>
           <p className="mt-1 text-2xl font-semibold">{atRiskCount}</p>
         </article>
         <article className="rounded-lg border border-border bg-surface p-4">
-          <h3 className="text-sm text-muted">Submissions</h3>
-          <p className="mt-1 font-medium">
-            Submitted on Day {selectedDay}: {submittedCount} of{" "}
-            {learnersWithSelectedDay.length}
-          </p>
+          <h2 className="text-sm text-muted">Submissions</h2>
+          <p className="mt-1 font-medium">Submitted on Day {selectedDay}: {submittedCount} of {learners.length}</p>
         </article>
       </div>
     </section>
