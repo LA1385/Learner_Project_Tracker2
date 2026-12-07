@@ -27,24 +27,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <header className="border-b border-border bg-surface">
-          <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/" className="font-serif text-xl font-semibold">
-              Learner Project Tracker
-            </Link>
-            <PrimaryNavigation />
-          </div>
-        </header>
-        <main id="main-content" className="flex-1">
-          <div className="mx-auto w-full max-w-5xl px-6 py-8">
-            <LearnerProvider>{children}</LearnerProvider>
-          </div>
-        </main>
-        <footer className="border-t border-border bg-background px-6 py-4 text-sm text-muted">
-          <div className="mx-auto max-w-5xl">
-            Learner Project Tracker &copy; 2026
-          </div>
-        </footer>
+        <LearnerProvider>
+          <header className="border-b border-border bg-surface">
+            <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <Link href="/login" className="font-serif text-xl font-semibold">
+                Learner Project Tracker
+              </Link>
+              <PrimaryNavigation />
+            </div>
+          </header>
+          <main id="main-content" className="flex-1">
+            <div className="mx-auto w-full max-w-5xl px-6 py-8">
+              {children}
+            </div>
+          </main>
+          <footer className="border-t border-border bg-background px-6 py-4 text-sm text-muted">
+            <div className="mx-auto max-w-5xl">
+              Learner Project Tracker &copy; 2026
+            </div>
+          </footer>
+        </LearnerProvider>
       </body>
     </html>
   );
